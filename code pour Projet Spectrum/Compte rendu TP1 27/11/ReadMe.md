@@ -29,7 +29,7 @@ Solutions apportées :
 <img width="2880" height="1676" alt="image" src="https://github.com/user-attachments/assets/fb9fbe0b-47f1-4b29-9ec6-7701d5a1685d" />
 <img width="1570" height="984" alt="image" src="https://github.com/user-attachments/assets/4463c13b-fda1-4b08-b4ae-4b8b26545a79" />
 
-<u>Mesures</u>:
+_Mesures_:
 
 La durée mesurée pour les 256 conversions est de 28 676 µs
 
@@ -45,7 +45,7 @@ La fréquence de Nyquist est :
 
 fN = fe / 2 = 4 463.67 Hz
 
-<u>Bandes Octaves</u> :
+_Bandes Octaves_ :
       - Octave 1 : 17.4 Hz - 52.3 Hz
       - Octave 2 : 52.3 Hz - 122.1 Hz
       - Octave 3 : 122.1 Hz - 261.5 Hz
@@ -54,20 +54,20 @@ fN = fe / 2 = 4 463.67 Hz
       - Octave 6 : 1 098.6 Hz - 2 214.7 Hz
       - Octave 7 : 2 214.7 Hz - 4 446.8 Hz
       
-<u>Prévision des sons purs</u> :
+_Prévision des sons purs_ :
 
 - 440 Hz : octave 4
 - 1 000 Hz : octave 5
 - 2 000 Hz : octave 6
 - 6 000 Hz : octave 7 après repliement spectral
 
-<u>Son de 6 kHz</u> :
+_Son de 6 kHz_ :
 
 La fréquence de 6 000 Hz > fréquence de Nyquist de 4 463.67 Hz
 
 Il se produit donc un repliement spectral (aliasing) 
 
-<u>La fréquence apparente mesurée est</u> :
+_La fréquence apparente mesurée est_ :
 
 8 927.33 - 6 000 = 2 927.33 Hz
 
