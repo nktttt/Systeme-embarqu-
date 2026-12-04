@@ -29,4 +29,27 @@ Solutions apportées :
 <img width="2880" height="1676" alt="image" src="https://github.com/user-attachments/assets/fb9fbe0b-47f1-4b29-9ec6-7701d5a1685d" />
 <img width="1570" height="984" alt="image" src="https://github.com/user-attachments/assets/4463c13b-fda1-4b08-b4ae-4b8b26545a79" />
 
-Mesures : Recalcule des bandes des octaves de 1 à 7
+Mesures :
+
+La durée mesurée pour les 256 conversions est de 28 676 µs
+
+La fréquence d'échantillonnage est :
+
+fe = 256 / 0.028676 = 8 927.33 Hz
+
+La résolution fréquentielle est :
+
+delta f = fe / 256 = 34.87 Hz
+
+La fréquence de Nyquist est :
+
+fN = fe / 2 = 4 463.67 Hz
+
+Bandes Octaves :
+      - Octave 1 : 17.4 Hz - 52.3 Hz
+      - Octave 2 : 52.3 Hz - 122.1 Hz
+      - Octave 3 : 122.1 Hz - 261.5 Hz
+      - Octave 4 : 261.5 - 540.6 Hz Hz
+      - Octave 5 : 540.6 Hz - 1 098.6 Hz
+      - Octave 6 : 1 098.6 Hz - 2 214.7 Hz
+      - Octave 7 : 2 214.7 Hz - 4 446.8 Hz
