@@ -29,7 +29,7 @@ Solutions apportées :
 <img width="2880" height="1676" alt="image" src="https://github.com/user-attachments/assets/fb9fbe0b-47f1-4b29-9ec6-7701d5a1685d" />
 <img width="1570" height="984" alt="image" src="https://github.com/user-attachments/assets/4463c13b-fda1-4b08-b4ae-4b8b26545a79" />
 
-<u>Mesures :
+__Mesures__ :
 
 La durée mesurée pour les 256 conversions est de 28 676 µs
 
