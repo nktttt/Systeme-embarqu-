@@ -53,3 +53,24 @@ Bandes Octaves :
       - Octave 5 : 540.6 Hz - 1 098.6 Hz
       - Octave 6 : 1 098.6 Hz - 2 214.7 Hz
       - Octave 7 : 2 214.7 Hz - 4 446.8 Hz
+      
+Prévision des sons purs :
+
+- 440 Hz : octave 4
+- 1 000 Hz : octave 5
+- 2 000 Hz : octave 6
+- 6 000 Hz : octave 7 après repliement spectral
+
+Son de 6 kHz :
+
+La fréquence de 6 000 Hz > fréquence de Nyquist de 4 463.67 Hz
+
+Il se produit donc un repliement spectral (aliasing) 
+
+La fréquence apparente mesurée est :
+
+8 927.33 - 6 000 = 2 927.33 Hz
+
+Cette fréquence appartient à l'octave 7
+
+Donc l'octave 7 monte lors de l'émission d'un son pur de 6 kHz
