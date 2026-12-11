@@ -60,6 +60,9 @@ void loop() {
 #elif TEST == 3
   testerAffichage();
   afficher();
+#elif TEST == 5
+  acquerir();
+  testerFrequence();
 #else
   acquerir();
   analyser();
