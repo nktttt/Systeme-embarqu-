@@ -79,3 +79,6 @@ void loop() {
   #endif
 #endif
 }
+git add .
+git commit -m
+git push
