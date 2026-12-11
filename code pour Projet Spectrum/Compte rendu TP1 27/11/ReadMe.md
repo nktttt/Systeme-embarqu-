@@ -81,15 +81,15 @@ Notre visualiseur s'adresse aux chanteurs et rappeurs qui s'enregistrent chez eu
 Ce visualiseur donne une indication, pas une mesure précise, il ne remplace ni un accordeur ni un sonomètre. Le gain automatique du micro atténue les différences de volume, et les bandes d'une octave sont trop larges pour identifier une note.
 
 
-## Perspectives et pistes d'amélioration
+## Pistes d'amélioration
 
-Pour rapprocher le comportement du visualiseur de la perception auditive humaine sans surcharger le microcontrôleur Arduino Uno  deux optimisations logicielles pourraient être ajoutées :
+Pour rendre l'affichage plus proche de ce que perçoit réellement l'oreille humaine tout en gardant un programme rapide sur Arduino Uno (qui n'est pas conçu pour faire beaucoup de calculs à virgule en temps réel), deux améliorations seraient intéressantes à ajouter :
 
-- **Pondération fréquentielle de type A (courbe dBA) par tableau statique :**
-   L'oreille humaine étant naturellement moins sensible aux basses fréquences qu'aux médiums de la voix (1 à 4 kHz), le spectre brut actuel tend à surestimer visuellement l'importance des graves par rapport au ressenti réel. L'application d'une pondération A consiste à corriger le niveau de chaque octave à l'aide d'un simple tableau de 7 coefficients fixes en dB (atténuation des octaves basses, valorisation des médiums), évitant tout calcul analytique coûteux en temps réel.
+- **Appliquer une pondération A avec un simple tableau :**
+  L'oreille humaine entend beaucoup moins bien les graves que les fréquences médiums de la voix (entre 1 et 4 kHz). Actuellement, notre visualiseur affiche l'énergie brute du son, ce qui fait monter les barres des graves très haut même quand on les entend à peine. Pour corriger ça sans ralentir la carte avec des formules mathématiques compliquées, il suffirait d'ajouter un tableau fixe de 7 valeurs (une par octave) qui atténue les basses fréquences et met en valeur les médiums, comme sur un vrai sonomètre (dBA).
 
-- **Conversion logarithmique par table de correspondance (*Look-Up Table*) :**
-   Afin de convertir rapidement les grandeurs linéaires (amplitude efficace RMS ou sortie spectrale) en une échelle logarithmique en décibels sans ralentir la cadence d'échantillonnage ($f_e$) ni le rafraîchissement de l'écran LCD, les valeurs de logarithmes peuvent être précalculées et stockées dans une table en mémoire Flash. La conversion se résume alors à une simple lecture d'index en temps constant.
+- **Utiliser une table de logarithmes (*Look-Up Table*) :**
+  Notre oreille perçoit le volume sonore de façon logarithmique (en décibels), mais calculer des fonctions `log()` en direct prend trop de temps au microcontrôleur et risque de ralentir l'acquisition du micro. La solution consiste à précalculer les résultats dans un tableau enregistré en mémoire : l'Arduino n'a plus qu'à lire la bonne case au lieu de faire le calcul à chaque trame.
 
-- **Double mode d'analyse pour le home-studio :**
-   L'association de ces deux tables permettrait de proposer deux modes complémentaires : un mode **brut (linéaire/non pondéré)** pour diagnostiquer l'acoustique de la pièce et repérer les bruits parasites graves avant l'enregistrement, et un mode **pondéré A** pour visualiser la balance tonale de la voix telle qu'elle est perçue à l'écoute.
+- **Proposer deux modes d'affichage :**
+  Avec ces deux tableaux, le chanteur pourrait basculer entre le **mode brut** actuel (pratique avant l'enregistrement pour repérer un bruit de fond grave comme un ronflement électrique) et le **mode pondéré A** (plus fidèle à ce que l'auditeur entendra réellement pendant la prise de voix).
