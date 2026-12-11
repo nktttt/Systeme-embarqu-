@@ -39,3 +39,6 @@ void testerFrequence() {
   Serial.println(" Hz");
   delay(500);
 }
+git add .
+git commit -m
+git push
