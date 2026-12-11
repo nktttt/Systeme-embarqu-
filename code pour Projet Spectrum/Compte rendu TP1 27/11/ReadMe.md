@@ -1,3 +1,4 @@
+  # Projet Spectrum
 Rôles équipe : 
 -  Acquisition, Affichage : Théo
 -  Traitement : Rayan
@@ -27,3 +28,49 @@ Solutions apportées :
 <img width="2862" height="1598" alt="image" src="https://github.com/user-attachments/assets/2d88cf21-7699-4f72-b215-61307cbaf23d" />
 <img width="2880" height="1676" alt="image" src="https://github.com/user-attachments/assets/fb9fbe0b-47f1-4b29-9ec6-7701d5a1685d" />
 <img width="1570" height="984" alt="image" src="https://github.com/user-attachments/assets/4463c13b-fda1-4b08-b4ae-4b8b26545a79" />
+
+_Mesures_ :
+
+La durée mesurée pour les 256 conversions est de 28 676 µs
+
+La fréquence d'échantillonnage est :
+
+fe = 256 / 0.028676 = 8 927.33 Hz
+
+La résolution fréquentielle est :
+
+delta f = fe / 256 = 34.87 Hz
+
+La fréquence de Nyquist est :
+
+fN = fe / 2 = 4 463.67 Hz
+
+_Bandes Octaves_ :
+      - Octave 1 : 17.4 Hz - 52.3 Hz
+      - Octave 2 : 52.3 Hz - 122.1 Hz
+      - Octave 3 : 122.1 Hz - 261.5 Hz
+      - Octave 4 : 261.5 - 540.6 Hz Hz
+      - Octave 5 : 540.6 Hz - 1 098.6 Hz
+      - Octave 6 : 1 098.6 Hz - 2 214.7 Hz
+      - Octave 7 : 2 214.7 Hz - 4 446.8 Hz
+      
+_Prévision des sons purs_ :
+
+- 440 Hz : octave 4
+- 1 000 Hz : octave 5
+- 2 000 Hz : octave 6
+- 6 000 Hz : octave 7 après repliement spectral
+
+_Son de 6 kHz_ :
+
+La fréquence de 6 000 Hz > fréquence de Nyquist de 4 463.67 Hz
+
+Il se produit donc un repliement spectral (aliasing) 
+
+_La fréquence apparente mesurée est_ :
+
+8 927.33 - 6 000 = 2 927.33 Hz
+
+Cette fréquence appartient à l'octave 7
+
+Donc l'octave 7 monte lors de l'émission d'un son pur de 6 kHz
