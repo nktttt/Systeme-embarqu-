@@ -78,4 +78,4 @@ Donc l'octave 7 monte lors de l'émission d'un son pur de 6 kHz
 _Séance finale_ : 
 
 Notre visualiseur s'adresse aux chanteurs et rappeurs qui s'enregistrent chez eux. En affichant l'énergie du son sur 7 octaves, il les aide à voir si leur voix est plutôt grave ou aiguë, et à repérer un bruit de fond gênant avant une prise.
-Ce visualiseur donne une indication, pas une mesure précise : il ne remplace ni un accordeur ni un sonomètre. Le gain automatique du micro atténue les différences de volume, et les bandes d'une octave sont trop larges pour identifier une note.
+Ce visualiseur donne une indication, pas une mesure précise, il ne remplace ni un accordeur ni un sonomètre. Le gain automatique du micro atténue les différences de volume, et les bandes d'une octave sont trop larges pour identifier une note.
