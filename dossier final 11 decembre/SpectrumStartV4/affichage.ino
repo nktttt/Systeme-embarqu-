@@ -65,3 +65,6 @@ void testerAffichage() {
     hauteurs[k] = k + 1; // hauteurs de 2 à 8
   }
 }
+git add .
+git commit -m
+git push
