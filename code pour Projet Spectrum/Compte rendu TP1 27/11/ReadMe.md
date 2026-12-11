@@ -81,9 +81,8 @@ Notre visualiseur s'adresse aux chanteurs et rappeurs qui s'enregistrent chez eu
 Ce visualiseur donne une indication, pas une mesure précise, il ne remplace ni un accordeur ni un sonomètre. Le gain automatique du micro atténue les différences de volume, et les bandes d'une octave sont trop larges pour identifier une note.
 
 
-## Pistes d'amélioration
+# Pistes d'amélioration
 
-Pour rendre l'affichage plus proche de ce que perçoit réellement l'oreille humaine tout en gardant un programme rapide sur Arduino Uno (qui n'est pas conçu pour faire beaucoup de calculs à virgule en temps réel), deux améliorations seraient intéressantes à ajouter :
 
 - **Appliquer une pondération A avec un simple tableau :**
   L'oreille humaine entend beaucoup moins bien les graves que les fréquences médiums de la voix (entre 1 et 4 kHz). Actuellement, notre visualiseur affiche l'énergie brute du son, ce qui fait monter les barres des graves très haut même quand on les entend à peine. Pour corriger ça sans ralentir la carte avec des formules mathématiques compliquées, il suffirait d'ajouter un tableau fixe de 7 valeurs (une par octave) qui atténue les basses fréquences et met en valeur les médiums, comme sur un vrai sonomètre (dBA).
