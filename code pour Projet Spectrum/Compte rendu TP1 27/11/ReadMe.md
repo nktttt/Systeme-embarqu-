@@ -79,3 +79,17 @@ _Séance finale_ :
 
 Notre visualiseur s'adresse aux chanteurs et rappeurs qui s'enregistrent chez eux. En affichant l'énergie du son sur 7 octaves, il les aide à voir si leur voix est plutôt grave ou aiguë, et à repérer un bruit de fond gênant avant une prise.
 Ce visualiseur donne une indication, pas une mesure précise, il ne remplace ni un accordeur ni un sonomètre. Le gain automatique du micro atténue les différences de volume, et les bandes d'une octave sont trop larges pour identifier une note.
+
+
+## Perspectives et pistes d'amélioration
+
+Pour rapprocher le comportement du visualiseur de la perception auditive humaine sans surcharger le microcontrôleur Arduino Uno  deux optimisations logicielles pourraient être ajoutées :
+
+- **Pondération fréquentielle de type A (courbe dBA) par tableau statique :**
+   L'oreille humaine étant naturellement moins sensible aux basses fréquences qu'aux médiums de la voix (1 à 4 kHz), le spectre brut actuel tend à surestimer visuellement l'importance des graves par rapport au ressenti réel. L'application d'une pondération A consiste à corriger le niveau de chaque octave à l'aide d'un simple tableau de 7 coefficients fixes en dB (atténuation des octaves basses, valorisation des médiums), évitant tout calcul analytique coûteux en temps réel.
+
+- **Conversion logarithmique par table de correspondance (*Look-Up Table*) :**
+   Afin de convertir rapidement les grandeurs linéaires (amplitude efficace RMS ou sortie spectrale) en une échelle logarithmique en décibels sans ralentir la cadence d'échantillonnage ($f_e$) ni le rafraîchissement de l'écran LCD, les valeurs de logarithmes peuvent être précalculées et stockées dans une table en mémoire Flash. La conversion se résume alors à une simple lecture d'index en temps constant.
+
+- **Double mode d'analyse pour le home-studio :**
+   L'association de ces deux tables permettrait de proposer deux modes complémentaires : un mode **brut (linéaire/non pondéré)** pour diagnostiquer l'acoustique de la pièce et repérer les bruits parasites graves avant l'enregistrement, et un mode **pondéré A** pour visualiser la balance tonale de la voix telle qu'elle est perçue à l'écoute.
