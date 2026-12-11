@@ -83,3 +83,6 @@ void testerAffichage() {
     fht_oct_out[k] = map(k, 1, NB_OCTAVES, SEUIL_BRUIT, NIVEAU_MAX);
   }
 }
+git add .
+git commit -m
+git push
