@@ -79,3 +79,6 @@ void testerAffichage() {
   etape = (etape + 1) % 9;
   delay(500);
 }
+git add .
+git commit -m
+git push
