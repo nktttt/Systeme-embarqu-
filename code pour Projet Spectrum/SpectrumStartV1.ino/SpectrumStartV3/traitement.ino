@@ -106,3 +106,6 @@ void testerBruit() {
   }
   Serial.print("seuil:"); Serial.println(seuilSilence);
 }
+git add .
+git commit -m
+git push
