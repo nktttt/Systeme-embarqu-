@@ -66,3 +66,6 @@ void testerTraitementTraceur() {
   Serial.print("niveau:");
   Serial.println(niveauOctave);
 }
+git add .
+git commit -m
+git push
